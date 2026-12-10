@@ -1,5 +1,6 @@
 import { dailyQuote } from './daily-quote.js';
 import { japaneseWordOfTheDay } from './japanese-words.js';
+import { cityKey, cityPresets, dashboardCities } from './studio-cities.js';
 
 const $ = selector => document.querySelector(selector);
 const escapeText = (value = '') => String(value).replace(/[&<>"']/g, character =>
@@ -27,6 +28,7 @@ let files = [];
 let noticeTimer;
 let deletion;
 let citySearchRequest = 0;
+let savingCity = false;
 let pendingItemFocus = '';
 let trackFilter = 'all';
 let currentWord;
@@ -137,10 +139,9 @@ function setView() {
   $('#board-area').hidden = music;
   $('#music-area').hidden = !music;
   $('#music-widget').hidden = music;
-  $('#taiko-widget').hidden = !music;
   $('#new-post-label').textContent = music ? 'Add a track' : 'New post';
-  $('#welcome-title').innerHTML = music ? 'Music <span>board</span>' : 'Cait <span>&amp;</span> Clark';
-  $('.welcome-copy p').textContent = music ? 'Leave a song for the other person to hear later.' : 'A shared space for notes, photos, and new music.';
+  $('#welcome-title').innerHTML = music ? 'Music <em>board.</em>' : 'Cait &amp; Clark’s <em>studio.</em>';
+  $('#welcome-description').textContent = music ? 'Leave a song for the other person to hear later.' : 'A shared space for notes, photos, and new music.';
   $('.composer').hidden = view !== 'board';
   if (changed || pendingItemFocus) {
     if (music) renderTracks();
@@ -554,22 +555,19 @@ for (const event of ['playing', 'pause', 'ended', 'error']) wordAudio.addEventLi
 
 function renderCities() {
   if (!board) return;
-  $('#cities').innerHTML = people.map(person => {
-    const city = board.cities[person];
-    const current = weather[person];
-    const isCurrent = city && current && JSON.stringify(city) === JSON.stringify(current.city);
-    const value = isCurrent ? current.weather : null;
-    const place = '<div class="city-person">' + avatar(person) + '<div><span class="city-name">' +
-      escapeText(city?.name || person) + '</span><span class="city-detail">' +
-      (city ? person : 'City to be chosen') + '</span></div></div>';
-    if (!city) {
-      return '<div class="city">' + place + (person === identity
-        ? '<button type="button" class="plain-button city-change" data-city>Set city</button>' : '') + '</div>';
-    }
+  $('#set-city').hidden = Boolean(board.cities[identity]);
+  $('#cities').innerHTML = dashboardCities(board.cities).map(({ city, members }) => {
+    const key = cityKey(city);
+    const value = weather[key];
+    const local = members.includes(identity);
+    const region = city.region.split(',')[0];
+    const place = '<div class="city-person"><span class="city-marker">' + icon('location') +
+      '</span><div><span class="city-name">' + escapeText(city.name) + '</span><span class="city-detail">' +
+      escapeText(members.join(' & ') || region) + '</span></div></div>';
     const [symbol, condition] = value ? weatherInfo(value) : ['cloud', ''];
     const conditions = value ? icon(symbol) + ' ' + value.temperature + '°' + city.unit + (value.stale ? ' · Last reading' : '')
-      : (isCurrent ? 'Weather unavailable' : 'Loading weather…');
-    return '<div class="city">' + place + '<div class="city-time"><time class="clock" data-zone="' +
+      : (Object.hasOwn(weather, key) ? 'Weather unavailable' : 'Loading weather…');
+    return '<div class="city' + (local ? ' local-city' : '') + '">' + place + '<div class="city-time"><time class="clock" data-zone="' +
       escapeText(city.zone) + '"></time><span class="city-weather" title="' + condition + '">' + conditions + '</span></div></div>';
   }).join('');
   updateClocks();
@@ -577,12 +575,12 @@ function renderCities() {
 async function refreshWeather() {
   const request = ++weatherRequest;
   try {
-    const update = await api('weather');
+    const update = await api('weather?view=dashboard');
     if (request !== weatherRequest) return;
     weather = update;
   } catch {
     if (request !== weatherRequest) return;
-    weather = Object.fromEntries(Object.entries(board.cities).map(([person, city]) => [person, { city, weather: null }]));
+    weather = Object.fromEntries(dashboardCities(board.cities).map(({ city }) => [cityKey(city), null]));
   }
   renderCities();
 }
@@ -590,14 +588,40 @@ function openCitySettings() {
   if (!board) return;
   $('#city-title').textContent = 'Choose ' + (identity === 'Cait' ? 'Cait’s' : 'Clark’s') + ' city';
   $('#city-query').value = '';
+  $('#city-save-status').textContent = '';
   cityResults.replaceChildren();
+  const saved = board.cities[identity];
+  const selected = saved ? cityKey(saved) : '';
+  $('#city-presets').replaceChildren(...cityPresets.map(city => cityOption(city, cityKey(city) === selected)));
   cityDialog.showModal();
-  $('#city-query').focus();
+  $('#city-presets button').focus();
+}
+function cityOption(city, selected = false) {
+  const option = document.createElement('button');
+  option.type = 'button';
+  option.className = 'city-result';
+  if (selected) option.setAttribute('aria-current', 'true');
+  option.innerHTML = '<strong>' + escapeText(city.name) + '</strong> <span>' + escapeText(city.region) + '</span>';
+  option.addEventListener('click', async () => {
+    if (savingCity) return;
+    savingCity = true;
+    $('#city-save-status').textContent = 'Saving your city…';
+    option.setAttribute('aria-busy', 'true');
+    try {
+      await mutate({ action: 'city', city });
+      cityDialog.close();
+      notify('City updated.');
+    } catch (error) {
+      $('#city-save-status').textContent = error.message;
+    } finally {
+      savingCity = false;
+      option.removeAttribute('aria-busy');
+    }
+  });
+  return option;
 }
 $('#weather-settings').addEventListener('click', openCitySettings);
-$('#cities').addEventListener('click', event => {
-  if (event.target.closest('[data-city]')) openCitySettings();
-});
+$('#set-city').addEventListener('click', openCitySettings);
 cityDialog.addEventListener('close', () => { citySearchRequest += 1; });
 $('#city-search').addEventListener('submit', async event => {
   event.preventDefault();
@@ -613,23 +637,7 @@ $('#city-search').addEventListener('submit', async event => {
     if (request !== citySearchRequest) return;
     cityResults.replaceChildren();
     if (!results.length) cityResults.textContent = 'No matching cities. Try a nearby city.';
-    for (const city of results) {
-      const option = document.createElement('button');
-      option.type = 'button';
-      option.className = 'city-result';
-      option.innerHTML = '<strong>' + escapeText(city.name) + '</strong> <span>' + escapeText(city.region) + '</span>';
-      option.addEventListener('click', async () => {
-        for (const button of cityResults.querySelectorAll('button')) button.disabled = true;
-        try {
-          await mutate({ action: 'city', city });
-          cityDialog.close();
-          notify('City updated.');
-        } catch (error) {
-          cityResults.textContent = error.message;
-        }
-      });
-      cityResults.append(option);
-    }
+    for (const city of results) cityResults.append(cityOption(city));
   } catch (error) {
     if (request === citySearchRequest) cityResults.textContent = error.message;
   }

@@ -1,0 +1,3 @@
+if (location.protocol === 'file:') {
+  location.replace('http://127.0.0.1:4180/' + location.hash);
+}

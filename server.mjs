@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { currentWeather, findCities } from './weather.mjs';
 import { japaneseWords } from './public/japanese-words.js';
+import { cityKey, cityPresets, dashboardCities } from './public/studio-cities.js';
 
 const preview = process.argv.includes('--preview');
 const people = ['Cait', 'Clark'];
@@ -45,12 +46,11 @@ database.exec(`
   );
   CREATE TABLE IF NOT EXISTS preview_seeds (name TEXT PRIMARY KEY);
 `);
-const sarasota = { name: 'Sarasota', region: 'Florida, United States', zone: 'America/New_York', lat: 27.3364, lon: -82.5307, unit: 'F' };
 database.exec('BEGIN IMMEDIATE');
 try {
   const earlier = hours => new Date(Date.now() - hours * 3600_000).toISOString();
   const fresh = database.prepare('INSERT OR IGNORE INTO board VALUES (1, 0)').run().changes;
-  if (fresh) database.prepare('INSERT INTO cities VALUES (?, ?)').run('Cait', JSON.stringify(sarasota));
+  if (fresh) database.prepare('INSERT INTO cities VALUES (?, ?)').run('Cait', JSON.stringify(cityPresets[0]));
   if (fresh && preview) {
     const sample = database.prepare('INSERT INTO posts VALUES (?, ?, ?, ?, ?, ?, ?, 1)');
     sample.run('sample-trip', 'Cait', 'A Saturday by the water?', 'Coffee first, then a slow walk somewhere by the water. Saving this for a weekend with nothing on the calendar.', '', earlier(2), 0);
@@ -97,13 +97,16 @@ const publicFiles = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
   ['/style.css', ['style.css', 'text/css; charset=utf-8']],
   ['/app.js', ['app.js', 'text/javascript; charset=utf-8']],
+  ['/open-preview.js', ['open-preview.js', 'text/javascript; charset=utf-8']],
   ['/daily-quote.js', ['daily-quote.js', 'text/javascript; charset=utf-8']],
   ['/japanese-words.js', ['japanese-words.js', 'text/javascript; charset=utf-8']],
   ['/studio-calendar.js', ['studio-calendar.js', 'text/javascript; charset=utf-8']],
+  ['/studio-cities.js', ['studio-cities.js', 'text/javascript; charset=utf-8']],
   ['/studio.svg', ['studio.svg', 'image/svg+xml']],
   ['/studio.png', ['studio.png', 'image/png']],
-  ['/barlow-condensed.woff2', ['barlow-condensed.woff2', 'font/woff2']],
-  ['/taiko-studio.jpg', ['taiko-studio.jpg', 'image/jpeg']],
+  ['/tokyo-night.jpg', ['tokyo-night.jpg', 'image/jpeg']],
+  ['/instrument-serif.woff2', ['instrument-serif.woff2', 'font/woff2']],
+  ['/instrument-serif-italic.woff2', ['instrument-serif-italic.woff2', 'font/woff2']],
   ['/inter.woff2', ['inter.woff2', 'font/woff2']],
   ...japaneseWords.map(({ audio }) => ['/pronunciation/' + audio, ['pronunciation/' + audio, 'audio/mp4']]),
   ...(preview ? [['/boardwalk.jpg', ['boardwalk.jpg', 'image/jpeg']]] : []),
@@ -353,9 +356,17 @@ const server = createServer(async (req, res) => {
       return;
     }
     if (req.method === 'GET' && pathname === '/api/weather') {
-      const results = await Promise.all(Object.entries(cities()).map(async ([person, city]) => [
-        person, { city, weather: await currentWeather(city) },
-      ]));
+      const saved = cities();
+      const forecast = Object.fromEntries(await Promise.all(dashboardCities(saved).map(async ({ city }) => [
+        cityKey(city), await currentWeather(city),
+      ])));
+      if (searchParams.get('view') === 'dashboard') {
+        json(200, forecast);
+        return;
+      }
+      const results = Object.entries(saved).map(([person, city]) => [
+        person, { city, weather: forecast[cityKey(city)] },
+      ]);
       json(200, Object.fromEntries(results));
       return;
     }

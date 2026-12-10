@@ -1,10 +1,10 @@
 # CK Studio
 
-A shared board for Cait and Clark. Post a note, up to four photos, or a link. Reply on the post and pin ideas you want to revisit. The dashboard shows the local time and weather for each person’s chosen city.
+A shared board for Cait and Clark. Post a note, up to four photos, or a link. Reply on the post and pin ideas you want to revisit. Both sign-ins show local time and weather in Sarasota, Tampa, and London. Under **Time & weather**, either person can choose a local city, including Port Charlotte. Their name appears next to that city on both dashboards.
 
 The **Daily quote** card appears on the dashboard and Music board. Both people see the same original quote, which changes at midnight Eastern time.
 
-The **Japanese word of the day** changes at the same time. The card shows the Japanese spelling, kana, romanization, and English meaning. Select **Play** for a recorded pronunciation. The Music board also links to [Kodō’s live performance of “Yatai-Bayashi”](https://www.youtube.com/watch?v=7anpLQYSPAo).
+The **Japanese word of the day** changes at the same time. The card shows the Japanese spelling, kana, romanization, and English meaning. Select **Play** for a recorded pronunciation. The Music board also features the R&S Records release of [Ken Ishii’s “Extra”](https://www.youtube.com/watch?v=ZmNU9s4Xqdk).
 
 ## Share a song
 
@@ -13,6 +13,8 @@ Open **Music board** and enter the song and artist. Add a streaming link or a no
 ## Open the wireframe
 
 On Cait’s Mac, open [the local CK Studio preview](http://127.0.0.1:4180/). Choose **Cait** or **Clark** at the bottom of the sidebar to try both perspectives. The preview starts with two sample posts and has its own database. Sarasota is prefilled for Cait. Use the slider icon on **Time & weather** to change the current person’s city. Clark can choose his own.
+
+Opening `public/index.html` directly also takes you to the running local preview. Use the private Studio link for the shared workspace.
 
 If the preview is closed, run this from the project folder with [Node.js 24 or later](https://nodejs.org/en/download), then reopen the local preview.
 
@@ -88,9 +90,9 @@ Studio keeps posts, replies, pins, tracks, listening status, city settings, and 
 
 ## Studio artwork
 
-The built-in image generation tool created `public/taiko-studio.jpg` using the prompt below.
+The built-in image generation tool created `public/tokyo-night.jpg` using the prompt below.
 
-> Use case: photorealistic-natural. Asset type: wide editorial website photograph for a Japanese taiko-inspired independent creative studio. A traditional Japanese nagado-daiko rests on a low wood stand in a bright, sunlit rehearsal room, with two plain pale-wood bachi resting together across the edge of the pale drumhead. Frame the large amber lacquered wood barrel, round cream rawhide drumhead, and its neat black iron tacks as the hero, centered just right of frame. On the right, reflected warm vermilion from a hanging cloth and dusty plum shadows contrast with honey wood and a sun-bleached cream wall. Modern close-up editorial photography, lightly textured 35mm film, clear lighting and readable warm surfaces, not dark or nightclub-lit. The photo is wide enough to crop as a horizontal banner and keep the drumhead on the right. No people, no decorative characters or calligraphy, no text, no logos, no watermark.
+> Use case: photorealistic-natural. Asset type: custom wide dashboard hero for an original neon techno music studio. Photoreal architectural night scene inspired by Shibuya Scramble Crossing in Tokyo, viewed from several floors up, unmistakable diagonal pedestrian stripes and tightly packed Japanese commercial facades. Bright electric cyan light, hot magenta billboards, violet haze, and puddles reflecting the signage after rain. The city, crossing, and street nightlife are the subject, with three clearly recognizable compact four-rotor camera drones hovering above the crossing at different distances; the nearest quadcopter is visible against the light in the upper-right third. Dynamic long-exposure street photography with a few anonymous small pedestrians, traffic light trails, and moody cool-blue shadows, like the cover of an underground techno single. Concentrate the brightest lights and drones in the right 60 percent, leave darker building silhouettes on the left for live website title overlay, and keep the drones and crossing near the vertical center so they survive a very wide banner crop. Architectural photo realism, not an illustration. No title or floating graphics, no legible brand logos, no watermarks.
 
 The built-in image generation tool created `public/boardwalk.jpg` using the prompt below.
 
