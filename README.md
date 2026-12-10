@@ -4,6 +4,8 @@ A shared board for Cait and Clark. Post a note, up to four photos, or a link. Re
 
 The **Daily quote** card appears on the dashboard and Music board. Both people see the same original quote, which changes at midnight Eastern time.
 
+The **Japanese word of the day** changes at the same time. The card shows the Japanese spelling, kana, romanization, and English meaning. Select **Play** for a recorded pronunciation. The Music board also links to [Kodō’s live performance of “Yatai-Bayashi”](https://www.youtube.com/watch?v=7anpLQYSPAo).
+
 ## Share a song
 
 Open **Music board** and enter the song and artist. Add a streaming link or a note if you like. Without a link, **Look up song** opens a YouTube search using the song and artist. Use **To hear** to find tracks the other person sent you, then select **Mark listened** once you’ve heard one. The sender can see that you listened.
@@ -86,10 +88,14 @@ Studio keeps posts, replies, pins, tracks, listening status, city settings, and 
 
 ## Studio artwork
 
-The built-in image generation tool created `public/night-deck.jpg` using the prompt below.
+The built-in image generation tool created `public/taiko-studio.jpg` using the prompt below.
 
-> Use case: photorealistic-natural. Asset type: dark dashboard hero background for a private underground-music inspired creative studio. Wide landscape photographic composition, close-up of a scratched black vinyl record tilted on a DJ deck on the right half, strongly rim-lit in electric chartreuse with a few small hints of ultraviolet. Visible tactile grooves, wire shadows, little analog film grain and flashes catching deck edges. Left 45 percent fades to almost pure black for live website text overlay. Midnight basement booth energy with hard directional flash, high contrast, and sumptuously dark shadows, contemporary independent club flyer photography. Full bleed, no text, no typography, no logos, no people, no recognizable brand, no watermark.
+> Use case: photorealistic-natural. Asset type: wide editorial website photograph for a Japanese taiko-inspired independent creative studio. A traditional Japanese nagado-daiko rests on a low wood stand in a bright, sunlit rehearsal room, with two plain pale-wood bachi resting together across the edge of the pale drumhead. Frame the large amber lacquered wood barrel, round cream rawhide drumhead, and its neat black iron tacks as the hero, centered just right of frame. On the right, reflected warm vermilion from a hanging cloth and dusty plum shadows contrast with honey wood and a sun-bleached cream wall. Modern close-up editorial photography, lightly textured 35mm film, clear lighting and readable warm surfaces, not dark or nightclub-lit. The photo is wide enough to crop as a horizontal banner and keep the drumhead on the right. No people, no decorative characters or calligraphy, no text, no logos, no watermark.
 
 The built-in image generation tool created `public/boardwalk.jpg` using the prompt below.
 
 > Use case: photorealistic-natural. Asset type: sample inspiration photo in Cait and Clark’s personal shared studio board. Horizontal editorial 35 mm film photograph looking down a narrow weathered wooden boardwalk through golden sea oats toward gentle blue-green ocean and pale sky on a Gulf Coast beach in warm late-afternoon light. Soft coastal colors, natural composition, quiet candid mood. Keep the horizon and boardwalk visible in a wide center crop. No people, text, logos, borders, or watermark.
+
+## Pronunciation recordings
+
+[Fukujinzuke](https://commons.wikimedia.org/wiki/User:Fukujinzuke) recorded the Japanese pronunciations through Lingua Libre. The recordings are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and were converted from WAV to AAC for playback. The Japanese word card links to each original recording on Wikimedia Commons. The source page IDs are also listed in [the word catalog](public/japanese-words.js).

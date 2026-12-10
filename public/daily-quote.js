@@ -1,3 +1,5 @@
+import { dailyIndex } from './studio-calendar.js';
+
 const quotes = [
   'Make the thing you wish someone would send you.',
   'Start while the idea is still too loud to ignore.',
@@ -61,15 +63,6 @@ const quotes = [
   'Let the work surprise you before you ask it to impress anyone.',
 ];
 
-const easternCalendar = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric',
-});
-const firstDay = Date.UTC(2026, 11, 10);
-const dayInMilliseconds = 24 * 60 * 60 * 1000;
-
 export function dailyQuote(date = new Date()) {
-  const parts = Object.fromEntries(easternCalendar.formatToParts(date).map(({ type, value }) => [type, Number(value)]));
-  const day = (Date.UTC(parts.year, parts.month - 1, parts.day) - firstDay) / dayInMilliseconds;
-  const index = ((day % quotes.length) + quotes.length) % quotes.length;
-  return quotes[index];
+  return quotes[dailyIndex(date, quotes.length)];
 }

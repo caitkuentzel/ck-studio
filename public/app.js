@@ -1,4 +1,5 @@
 import { dailyQuote } from './daily-quote.js';
+import { japaneseWordOfTheDay } from './japanese-words.js';
 
 const $ = selector => document.querySelector(selector);
 const escapeText = (value = '') => String(value).replace(/[&<>"']/g, character =>
@@ -13,6 +14,8 @@ const trackList = $('#track-list');
 const photoPicker = $('#photo-input');
 const cityDialog = $('#city-dialog');
 const cityResults = $('#city-results');
+const wordAudio = $('#word-audio');
+const wordPlay = $('#word-play');
 const openReplies = new Set();
 const replyDrafts = new Map();
 let board = null;
@@ -26,6 +29,7 @@ let deletion;
 let citySearchRequest = 0;
 let pendingItemFocus = '';
 let trackFilter = 'all';
+let currentWord;
 
 try {
   const actor = localStorage.getItem('ck-preview-actor');
@@ -133,6 +137,7 @@ function setView() {
   $('#board-area').hidden = music;
   $('#music-area').hidden = !music;
   $('#music-widget').hidden = music;
+  $('#taiko-widget').hidden = !music;
   $('#new-post-label').textContent = music ? 'Add a track' : 'New post';
   $('#welcome-title').innerHTML = music ? 'Music <span>board</span>' : 'Cait <span>&amp;</span> Clark';
   $('.welcome-copy p').textContent = music ? 'Leave a song for the other person to hear later.' : 'A shared space for notes, photos, and new music.';
@@ -505,7 +510,48 @@ function updateClocks() {
     quote.textContent = todayQuote;
     quote.closest('.quote-widget').hidden = false;
   }
+  renderDailyWord(japaneseWordOfTheDay(date));
 }
+
+function renderDailyWord(word) {
+  if (word === currentWord) return;
+  currentWord = word;
+  wordAudio.pause();
+  wordAudio.src = './pronunciation/' + word.audio;
+  $('#word-text').textContent = word.text;
+  $('#word-reading').textContent = word.reading;
+  $('#word-romaji').textContent = word.romaji;
+  $('#word-meaning').textContent = word.meaning;
+  $('#word-source').href = 'https://commons.wikimedia.org/wiki/Special:Redirect/page/' + word.recording;
+  $('#word-status').textContent = '';
+  updateWordPlay();
+  $('#word-widget').hidden = false;
+}
+
+function updateWordPlay() {
+  const playing = !wordAudio.paused && !wordAudio.ended;
+  const label = playing ? 'Pause' : 'Play';
+  wordPlay.querySelector('use').setAttribute('href', playing ? '#i-pause' : '#i-play');
+  wordPlay.querySelector('span').textContent = label;
+  wordPlay.setAttribute('aria-label', label + ' pronunciation');
+}
+
+wordPlay.addEventListener('click', async () => {
+  if (!wordAudio.paused && !wordAudio.ended) {
+    wordAudio.pause();
+    return;
+  }
+  const word = currentWord;
+  $('#word-status').textContent = '';
+  if (wordAudio.error) wordAudio.load();
+  try { await wordAudio.play(); }
+  catch {
+    if (word === currentWord) $('#word-status').textContent = 'The audio could not play. Try again.';
+  }
+  updateWordPlay();
+});
+for (const event of ['playing', 'pause', 'ended', 'error']) wordAudio.addEventListener(event, updateWordPlay);
+
 function renderCities() {
   if (!board) return;
   $('#cities').innerHTML = people.map(person => {

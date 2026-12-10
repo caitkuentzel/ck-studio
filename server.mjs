@@ -5,6 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { currentWeather, findCities } from './weather.mjs';
+import { japaneseWords } from './public/japanese-words.js';
 
 const preview = process.argv.includes('--preview');
 const people = ['Cait', 'Clark'];
@@ -97,11 +98,14 @@ const publicFiles = new Map([
   ['/style.css', ['style.css', 'text/css; charset=utf-8']],
   ['/app.js', ['app.js', 'text/javascript; charset=utf-8']],
   ['/daily-quote.js', ['daily-quote.js', 'text/javascript; charset=utf-8']],
+  ['/japanese-words.js', ['japanese-words.js', 'text/javascript; charset=utf-8']],
+  ['/studio-calendar.js', ['studio-calendar.js', 'text/javascript; charset=utf-8']],
   ['/studio.svg', ['studio.svg', 'image/svg+xml']],
   ['/studio.png', ['studio.png', 'image/png']],
   ['/barlow-condensed.woff2', ['barlow-condensed.woff2', 'font/woff2']],
-  ['/night-deck.jpg', ['night-deck.jpg', 'image/jpeg']],
+  ['/taiko-studio.jpg', ['taiko-studio.jpg', 'image/jpeg']],
   ['/inter.woff2', ['inter.woff2', 'font/woff2']],
+  ...japaneseWords.map(({ audio }) => ['/pronunciation/' + audio, ['pronunciation/' + audio, 'audio/mp4']]),
   ...(preview ? [['/boardwalk.jpg', ['boardwalk.jpg', 'image/jpeg']]] : []),
 ].map(([path, [file, type]]) => [path, { type, content: readFileSync(new URL('./public/' + file, import.meta.url)) }]));
 
@@ -114,6 +118,30 @@ class RequestError extends Error {
 function requireValue(condition, status, message) {
   if (!condition) throw new RequestError(status, message);
 }
+
+function sendAsset(req, res, asset) {
+  const { type, content } = asset;
+  const headers = { 'Content-Type': type, 'Content-Length': content.length };
+  if (type === 'audio/mp4') {
+    headers['Accept-Ranges'] = 'bytes';
+    if (req.headers.range) {
+      const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range);
+      const endOfFile = content.length - 1;
+      const start = range?.[1] ? Number(range[1]) : Math.max(0, content.length - Number(range?.[2]));
+      const end = range?.[1] && range[2] ? Math.min(endOfFile, Number(range[2])) : endOfFile;
+      if (!Number.isSafeInteger(start) || start > end) {
+        res.writeHead(416, { 'Content-Range': 'bytes */' + content.length, 'Accept-Ranges': 'bytes' }).end();
+        return;
+      }
+      headers['Content-Range'] = 'bytes ' + start + '-' + end + '/' + content.length;
+      headers['Content-Length'] = end - start + 1;
+      res.writeHead(206, headers).end(req.method === 'HEAD' ? undefined : content.subarray(start, end + 1));
+      return;
+    }
+  }
+  res.writeHead(200, headers).end(req.method === 'HEAD' ? undefined : content);
+}
+
 function cleanText(value, max, label) {
   requireValue(typeof value === 'string' && value.length <= max, 400, label + ' is too long or invalid.');
   return value.trim();
@@ -291,10 +319,8 @@ const server = createServer(async (req, res) => {
   try {
     const user = identify(req, res);
     const { pathname, searchParams } = new URL(req.url, 'http://127.0.0.1');
-    if (req.method === 'GET' && publicFiles.has(pathname)) {
-      const asset = publicFiles.get(pathname);
-      res.writeHead(200, { 'Content-Type': asset.type });
-      res.end(asset.content);
+    if ((req.method === 'GET' || req.method === 'HEAD') && publicFiles.has(pathname)) {
+      sendAsset(req, res, publicFiles.get(pathname));
       return;
     }
     if (req.method === 'GET' && pathname === '/api/board') {
