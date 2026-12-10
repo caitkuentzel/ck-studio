@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101013">
+  <title>CK Studio</title>
+  <link rel="icon" href="./studio.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./studio.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18m-12 0v12"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 4-4 3 3 4.5-5L21 17"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="m15 3 6 6-4 1-3 4v3l-1 1-7-7 1-1h3l4-3 1-4ZM9 15l-6 6"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a4 4 0 0 0 6 0l4-4a4.2 4.2 0 0 0-6-6l-2 2m2 6a4 4 0 0 0-6 0l-4 4a4.2 4.2 0 0 0 6 6l2-2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2m10-10h-2M4 12H2m17-7-1.5 1.5m-11 11L5 19m14 0-1.5-1.5m-11-11L5 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 15A8.7 8.7 0 0 1 9 3.5 9 9 0 1 0 20.5 15Z"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6 18a4 4 0 0 1-.7-8A6 6 0 0 1 16.5 9a4.5 4.5 0 0 1 1 9H6Z"/></symbol>
+    <symbol id="i-rain" viewBox="0 0 24 24"><path d="M6 15a4 4 0 0 1-.7-8A6 6 0 0 1 16.5 6a4.5 4.5 0 0 1 2.5 8.7M8 17l-1 3m5-4-1 3m5-2-1 3"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" class="icon-fill"/><circle cx="15" cy="17" r="2.5" class="icon-fill"/></symbol>
+    <symbol id="i-mac" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 21h6m-3-4v4"/></symbol>
+    <symbol id="i-reply" viewBox="0 0 24 24"><path d="M21 11.5c0 4.1-4 7.5-9 7.5a11 11 0 0 1-3.1-.4L4 20l1.1-3.1A7 7 0 0 1 3 11.5C3 7.4 7 4 12 4s9 3.4 9 7.5Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-8 8m7 0v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 6h16m-10-3h4m4 3-1 15H7L6 6m4 4v7m4-7v7"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="5" height="7" rx="2"/><rect x="16" y="13" width="5" height="7" rx="2"/></symbol>
+  </svg>
+  <aside class="sidebar" aria-label="Studio navigation">
+    <a href="#board" class="brand" aria-label="CK Studio home">
+      <img src="./studio.svg" width="43" height="43" alt="">
+      <span>CK Studio<small>Cait &amp; Clark</small></span>
+    </a>
+    <button type="button" class="button primary new-post" id="new-post">
+      <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> <span id="new-post-label">New post</span>
+    </button>
+    <nav class="nav">
+      <a href="#board" data-view="board" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-board"/></svg> Brain dump</a>
+      <a href="#music" data-view="music"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg> Music board</a>
+      <a href="#photos" data-view="photos"><svg class="icon" aria-hidden="true"><use href="#i-photo"/></svg> Photos</a>
+      <a href="#pinned" data-view="pinned"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Pinned</a>
+    </nav>
+    <div class="sidebar-end">
+      <button type="button" class="nav-action" id="mac-help"><svg class="icon" aria-hidden="true"><use href="#i-mac"/></svg> Mac setup</button>
+      <div class="identity" id="identity"></div>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <span class="workspace-name">Shared workspace</span>
+      <div class="topbar-end"><span class="preview-tag" id="preview-tag" hidden>Wireframe preview</span><span class="today"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><time id="today"></time></span></div>
+    </header>
+    <main id="main">
+      <section class="welcome" aria-labelledby="welcome-title">
+        <div class="welcome-copy">
+          <h1 id="welcome-title">Cait <span>&amp;</span> Clark</h1>
+          <p>A shared space for notes, photos, and new music.</p>
+        </div>
+      </section>
+
+      <div class="dashboard">
+        <section class="board-area" id="board-area" aria-label="Shared posts">
+          <section class="composer" aria-labelledby="composer-title">
+            <div class="section-heading"><h2 id="composer-title">Brain dump</h2></div>
+            <form class="compose-form" id="compose-form">
+              <div class="compose-entry">
+                <div id="compose-avatar" aria-hidden="true"></div>
+                <label class="sr-only" for="post-body">What’s on your mind?</label>
+                <textarea id="post-body" name="body" placeholder="What’s on your mind?" rows="2" maxlength="6000"></textarea>
+              </div>
+              <div id="attachments" class="attachments" hidden></div>
+              <div id="link-wrap" class="link-wrap" hidden>
+                <label class="sr-only" for="post-link">Link URL</label>
+                <input type="url" id="post-link" placeholder="https://…" maxlength="2000">
+                <button class="icon-button" type="button" id="remove-link" aria-label="Remove link"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+              </div>
+              <div class="compose-actions">
+                <div class="media-actions">
+                  <input type="file" id="photo-input" accept="image/jpeg,image/png,image/gif,image/webp" multiple hidden>
+                  <button type="button" class="plain-button" id="choose-photos"><svg class="icon" aria-hidden="true"><use href="#i-photo"/></svg> Photo</button>
+                  <button type="button" class="plain-button" id="choose-link" aria-expanded="false" aria-controls="link-wrap"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg> Link</button>
+                </div>
+                <button class="button primary post-button" type="submit">Post to board <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              </div>
+            </form>
+          </section>
+
+          <section class="feed" aria-labelledby="feed-title">
+            <div class="section-heading feed-heading"><h2 id="feed-title">On the board</h2><span id="feed-count"></span></div>
+            <div id="feed" class="feed-list" aria-busy="true"><p class="empty">Opening the board…</p></div>
+          </section>
+        </section>
+
+        <section class="board-area" id="music-area" aria-label="Shared music" hidden>
+          <div class="section-heading"><h2>Drop a track</h2></div>
+          <form id="track-form" class="compose-form track-form">
+            <div class="track-fields">
+              <label for="track-title">Song<input type="text" id="track-title" placeholder="Song title" maxlength="180" required></label>
+              <label for="track-artist">Artist<input type="text" id="track-artist" placeholder="Artist name" maxlength="180" required></label>
+            </div>
+            <details class="track-extras">
+              <summary>Add a link or note</summary>
+              <div class="track-fields">
+                <label for="track-link">Link <small>optional</small><input type="url" id="track-link" placeholder="https://…" maxlength="2000"></label>
+                <label for="track-note">Note <small>optional</small><textarea id="track-note" placeholder="What made you think of them?" maxlength="1000" rows="2"></textarea></label>
+              </div>
+            </details>
+            <div class="compose-actions track-actions"><button class="button primary" type="submit">Add to music board <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          </form>
+          <section class="feed" aria-labelledby="track-list-title">
+            <div class="section-heading track-list-heading">
+              <h2 id="track-list-title">Track queue</h2>
+              <div class="track-filters" aria-label="Filter tracks">
+                <button type="button" data-track-filter="all" aria-pressed="true">All tracks</button>
+                <button type="button" data-track-filter="unheard" aria-pressed="false">To hear <span id="unheard-count"></span></button>
+              </div>
+            </div>
+            <div id="track-list" class="feed-list" aria-busy="true"><p class="empty">Opening the music board…</p></div>
+          </section>
+        </section>
+
+        <aside class="widgets" aria-label="Studio details">
+          <section class="widget quote-widget" aria-labelledby="quote-title" hidden>
+            <div class="widget-heading"><h2 id="quote-title">Daily quote</h2></div>
+            <blockquote id="daily-quote"></blockquote>
+          </section>
+          <section class="widget music-widget" id="music-widget" aria-labelledby="music-widget-title">
+            <div class="widget-heading">
+              <span class="widget-icon"><svg class="icon" aria-hidden="true"><use href="#i-headphones"/></svg></span>
+              <h2 id="music-widget-title">Music board</h2>
+              <a class="icon-button" href="#music" aria-label="Open music board"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div id="latest-tracks"></div>
+          </section>
+          <section class="widget weather-widget" aria-labelledby="weather-title">
+            <div class="widget-heading">
+              <span class="widget-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+              <h2 id="weather-title">Time &amp; weather</h2>
+              <button class="icon-button" type="button" id="weather-settings" aria-label="Change your city"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg></button>
+            </div>
+            <div id="cities" class="cities"><p class="muted">Loading cities…</p></div>
+            <div class="weather-credit">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></div>
+          </section>
+          <section class="widget pinned-widget" aria-labelledby="pinned-title">
+            <div class="widget-heading">
+              <span class="widget-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+              <h2 id="pinned-title">Pinned ideas</h2>
+            </div>
+            <div id="pinned-widget"></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <p class="notice" id="notice" role="status"></p>
+  <dialog id="city-dialog" aria-labelledby="city-title">
+    <div class="dialog-head"><h2 id="city-title">Choose your city</h2><button type="button" class="icon-button" data-close aria-label="Close city settings"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <p>Both of you can see this city’s local time and weather.</p>
+    <form id="city-search" class="search-form">
+      <label class="sr-only" for="city-query">City name</label>
+      <input type="search" id="city-query" placeholder="Search for a city" minlength="3" maxlength="100" required>
+      <button class="button primary" type="submit">Search</button>
+    </form>
+    <div id="city-results" class="city-results" aria-live="polite"></div>
+  </dialog>
+
+  <dialog id="mac-dialog" aria-labelledby="mac-title">
+    <div class="dialog-head"><h2 id="mac-title">CK Studio on Clark’s Mac</h2><button type="button" class="icon-button" data-close aria-label="Close Mac setup"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <p id="mac-preview" hidden>Once Cait shares the private board link, use these steps.</p>
+    <ol>
+      <li>Install <a href="https://tailscale.com/docs/install/mac" target="_blank" rel="noopener">Tailscale for macOS</a>, sign in, and accept Cait’s Tailscale invitation if needed. Confirm that Tailscale is connected.</li>
+      <li>Open the private Studio link from Cait in Safari. Sign in with <strong>Clark</strong> and the Studio password Cait shares with you.</li>
+      <li>On macOS Sonoma 14 or later, choose <strong>File → Add to Dock</strong>. Name it <strong>CK Studio</strong> and click <strong>Add</strong>. On an older Mac, bookmark the link in Safari.</li>
+      <li>Open Studio from your Dock or bookmark, select your city under <strong>Time &amp; weather</strong>, then send Cait a test post.</li>
+    </ol>
+    <p><a href="https://support.apple.com/en-us/104996" target="_blank" rel="noopener">Apple’s Add to Dock instructions</a></p>
+  </dialog>
+
+  <dialog id="photo-dialog" class="photo-dialog" aria-label="Full size photo">
+    <button type="button" class="icon-button" data-close aria-label="Close photo"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <img id="full-photo" alt="">
+  </dialog>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <div class="dialog-head"><h2 id="delete-title">Delete this post?</h2><button type="button" class="icon-button" data-close aria-label="Cancel deletion"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <p id="delete-description">This removes the post and its replies from the shared board.</p>
+    <div class="dialog-actions"><button type="button" class="button secondary" data-close>Cancel</button><button type="button" class="button primary" id="confirm-delete">Delete post</button></div>
+  </dialog>
+</body>
+</html>

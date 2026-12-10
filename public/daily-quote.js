@@ -1,0 +1,75 @@
+const quotes = [
+  'Make the thing you wish someone would send you.',
+  'Start while the idea is still too loud to ignore.',
+  'Save the weird version. It might be the one with a pulse.',
+  'If you keep thinking about it, give it a page.',
+  'Make one choice bold enough to build the rest around.',
+  'Send the rough cut while you can still change it together.',
+  'When you get stuck, work on the part you’re most curious about.',
+  'One honest line can give you somewhere to go tomorrow.',
+  'Try the version you’d be excited to show each other at midnight.',
+  'Leave ten minutes in the day for an idea with no assignment.',
+  'Trust the detail you both noticed before anyone explained why it mattered.',
+  'Let the first draft be a question someone else can answer.',
+  'Listen for the part you want to rewind. Start there.',
+  'If an idea is too big to start, make one piece of it real.',
+  'Give the part that feels too strange one more take.',
+  'Make something small enough to finish and interesting enough to keep.',
+  'Look through your old notes. You might already have the first line.',
+  'A good collaboration makes room for the second person to surprise the first.',
+  'Pick a constraint that makes you invent a better move.',
+  'Give your favorite idea twenty minutes with the notifications off.',
+  'Say what you mean in the first version. You can decide how to say it in the next.',
+  'You can change the plan after you find out what the work wants.',
+  'Put the two ideas side by side and see what starts happening between them.',
+  'Make a draft your future self can pick up without a pep talk.',
+  'The next step can be as small as giving the file a name.',
+  'Try holding one thing steady while you change everything around it.',
+  'Show someone the part you can’t decide about. Listen to what they notice.',
+  'When the obvious ideas run out, you finally get to hear your own taste.',
+  'Take the spark seriously enough to set aside time for it.',
+  'Finish a version today so tomorrow you have something specific to improve.',
+  'Keep the accident that made you stop and look twice.',
+  'Follow the idea that makes you reach for your phone to tell someone.',
+  'Leave your collaborator an opening they’ll want to fill.',
+  'Make the piece you can imagine playing twice in a row.',
+  'A little distance can show you which part of the idea traveled with you.',
+  'When you’re out of ideas, name three things you noticed on the way home.',
+  'Choose the sound, line, or image that makes the rest feel necessary.',
+  'Trade a draft before you trade opinions.',
+  'Give your attention to the part nobody told you to care about.',
+  'Let today’s small win be something you can point at.',
+  'Find the question underneath the idea, then make a version that asks it.',
+  'If you both laugh at the same detail, keep it in for another round.',
+  'Change the opening and see what the rest of the piece does.',
+  'Put one surprise in the version you’re about to send.',
+  'Borrow a rhythm from a completely different kind of work.',
+  'A shared note can be enough to get an idea out of your head and into motion.',
+  'When a project feels flat, remember what made you want to start it.',
+  'Spend one session making the idea clearer to each other.',
+  'Take your best ten seconds and build outward.',
+  'You’re allowed to follow an idea before you can explain your taste.',
+  'Make a version you can play, read, or look at all the way through.',
+  'Save the sentence you almost deleted. It might be the real subject.',
+  'Go where the conversation gets faster and both of you start interrupting.',
+  'If everything feels precious, duplicate the file and get reckless with the copy.',
+  'Give tomorrow a head start by writing down the first move tonight.',
+  'You can build momentum by keeping one promise to the work today.',
+  'Make the simple version vivid enough that you’d want to share it.',
+  'Give the unfinished idea one real conversation before you give up on it.',
+  'Start with a beat you can move to and see what else wants to join.',
+  'Let the work surprise you before you ask it to impress anyone.',
+];
+
+const easternCalendar = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric',
+});
+const firstDay = Date.UTC(2026, 11, 10);
+const dayInMilliseconds = 24 * 60 * 60 * 1000;
+
+export function dailyQuote(date = new Date()) {
+  const parts = Object.fromEntries(easternCalendar.formatToParts(date).map(({ type, value }) => [type, Number(value)]));
+  const day = (Date.UTC(parts.year, parts.month - 1, parts.day) - firstDay) / dayInMilliseconds;
+  const index = ((day % quotes.length) + quotes.length) % quotes.length;
+  return quotes[index];
+}
