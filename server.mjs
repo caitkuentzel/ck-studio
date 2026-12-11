@@ -44,7 +44,6 @@ database.exec(`
     track_id TEXT NOT NULL REFERENCES tracks(id) ON DELETE CASCADE,
     person TEXT NOT NULL, PRIMARY KEY (track_id, person)
   );
-  CREATE TABLE IF NOT EXISTS preview_seeds (name TEXT PRIMARY KEY);
 `);
 database.exec('BEGIN IMMEDIATE');
 try {
@@ -57,13 +56,9 @@ try {
     sample.run('sample-list', 'Clark', 'Things we want to make', 'Let’s start a running list of little projects we’d actually be excited to do together.', '', earlier(4), 1);
     database.prepare('INSERT INTO replies VALUES (?, ?, ?, ?, ?)').run('sample-reply', 'sample-trip', 'Clark', 'I’m in. Let’s pick a weekend.', earlier(1));
   }
-  if (preview && database.prepare("INSERT OR IGNORE INTO preview_seeds VALUES ('music')").run().changes) {
-    const sampleTrack = database.prepare('INSERT INTO tracks VALUES (?, ?, ?, ?, ?, ?, ?, 1)');
-    sampleTrack.run('sample-club-classics', 'Cait', 'Club classics', 'Charli xcx',
-      'https://www.youtube.com/watch?v=bg9EmWTRt3Y', 'For when the night is just getting started.', earlier(1));
-    sampleTrack.run('sample-baddy', 'Clark', 'Baddy On The Floor', 'Jamie xx feat. Honey Dijon',
-      'https://jamiexx.bandcamp.com/track/baddy-on-the-floor-1', '', earlier(2));
-    database.prepare('UPDATE board SET revision = revision + 1 WHERE id = 1').run();
+  if (preview) {
+    const removed = database.prepare("DELETE FROM tracks WHERE sample = 1 AND id IN ('sample-club-classics', 'sample-baddy')").run().changes;
+    if (removed) database.prepare('UPDATE board SET revision = revision + 1 WHERE id = 1').run();
   }
   database.exec('COMMIT');
 } catch (error) {

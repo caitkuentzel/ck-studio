@@ -87,7 +87,6 @@ function applyBoard(update) {
   renderFeed();
   renderPinned();
   renderTracks();
-  renderLatestTracks();
 }
 async function mutate(action) {
   const update = await api('board', { ...action, actor: identity });
@@ -138,7 +137,6 @@ function setView() {
   }
   $('#board-area').hidden = music;
   $('#music-area').hidden = !music;
-  $('#music-widget').hidden = music;
   $('#new-post-label').textContent = music ? 'Add a track' : 'New post';
   $('#welcome-title').innerHTML = music ? 'Music <em>board.</em>' : 'Cait &amp; Clark’s <em>studio.</em>';
   $('#welcome-description').textContent = music ? 'Leave a song for the other person to hear later.' : 'A shared space for notes, photos, and new music.';
@@ -260,13 +258,6 @@ $('.widgets').addEventListener('click', event => {
 function recordArt(author) {
   return '<span class="track-art ' + author.toLowerCase() + '" aria-hidden="true"></span>';
 }
-function renderLatestTracks() {
-  const latest = board.tracks.slice(0, 2);
-  $('#latest-tracks').innerHTML = latest.length ? latest.map(track =>
-    '<a class="mini-track" href="#track-' + escapeText(track.id) + '">' + recordArt(track.author) +
-    '<span><strong>' + escapeText(track.title) + '</strong><small>' + escapeText(track.artist) + '</small></span></a>'
-  ).join('') : '<p>Add a song for the other person to find later.</p>';
-}
 function trackMarkup(track) {
   const own = track.author === identity;
   const heard = track.heardBy.includes(identity);
@@ -285,7 +276,7 @@ function trackMarkup(track) {
   return '<article class="track" id="track-' + id + '" data-id="' + id + '" tabindex="-1">' + recordArt(track.author) +
     '<div class="track-info"><h3>' + escapeText(track.title) + '</h3><p class="artist">' + escapeText(track.artist) +
     '</p><p class="track-credit">From ' + track.author + ' · <time datetime="' + escapeText(track.created) + '">' +
-    escapeText(timeLabel(track.created)) + '</time>' + (track.sample ? ' · Sample' : '') + receipt + '</p>' + note +
+    escapeText(timeLabel(track.created)) + '</time>' + receipt + '</p>' + note +
     '</div><div class="track-item-actions">' + play + status + '</div></article>';
 }
 function renderTracks() {

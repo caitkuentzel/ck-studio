@@ -4,7 +4,7 @@ A shared board for Cait and Clark. Post a note, up to four photos, or a link. Re
 
 The **Daily quote** card appears on the dashboard and Music board. Both people see the same original quote, which changes at midnight Eastern time.
 
-The **Japanese word of the day** changes at the same time. The card shows the Japanese spelling, kana, romanization, and English meaning. Select **Play** for a recorded pronunciation. The Music board also features the R&S Records release of [Ken Ishii’s “Extra”](https://www.youtube.com/watch?v=ZmNU9s4Xqdk).
+The **Japanese word of the day** changes at the same time. The card shows the Japanese spelling, kana, romanization, and English meaning. Select **Play** for a recorded pronunciation.
 
 ## Share a song
 
